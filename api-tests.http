@@ -1,0 +1,78 @@
+@base = http://localhost:8082/api
+
+### Racine REST
+GET {{base}}
+Accept: application/hal+json
+
+### Liste des comptes
+GET {{base}}/comptes
+Accept: application/hal+json
+
+### Projections
+GET {{base}}/comptes/1?projection=solde
+
+###
+GET {{base}}/comptes/1?projection=mobile
+
+### Pagination
+GET {{base}}/comptes?page=0&size=2
+
+### Tri
+GET {{base}}/comptes?page=0&size=2&sort=solde,desc
+
+### Clients
+GET {{base}}/clients
+
+### Comptes du client Amal
+GET {{base}}/clients/1/comptes
+
+### Client du premier compte
+GET {{base}}/comptes/1/client
+
+### Projection du client
+GET {{base}}/comptes/1/client?projection=clientDetails
+
+### Recherche parmi les comptes épargne
+GET {{base}}/comptes/search/byType?t=EPARGNE
+
+### Recherche parmi les comptes courants
+GET {{base}}/comptes/search/byType?t=COURANT
+
+### Création - mémoriser l'ID renvoyé
+POST {{base}}/comptes
+Content-Type: application/json
+Accept: application/hal+json
+
+{
+  "solde": 1500.0,
+  "dateCreation": "2024-11-01",
+  "type": "COURANT",
+  "client": "{{base}}/clients/1"
+}
+
+> {%
+client.global.set("createdId", response.body.id);
+%}
+
+### Lire le compte créé
+GET {{base}}/comptes/{{createdId}}
+
+### Modifier le compte créé
+PUT {{base}}/comptes/{{createdId}}
+Content-Type: application/json
+
+{
+  "solde": 2000.0,
+  "dateCreation": "2024-11-01",
+  "type": "EPARGNE",
+  "client": "{{base}}/clients/1"
+}
+
+### Modification partielle
+PATCH {{base}}/comptes/{{createdId}}
+Content-Type: application/merge-patch+json
+
+{"solde": 2100.0}
+
+### Supprimer uniquement le compte créé par le test
+DELETE {{base}}/comptes/{{createdId}}
