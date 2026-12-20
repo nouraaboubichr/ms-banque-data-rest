@@ -81,10 +81,13 @@ mvn test
 
 Les tests JUnit démarrent un véritable serveur HTTP sur un port disponible, avec une base H2 séparée `banque_test`. Ils couvrent l'exposition des IDs, les projections, les liens entre ressources, la recherche, la pagination, le tri et le CRUD. Le compte de test est supprimé après les écritures.
 
-## Structure
-- `ma.rest.spring.MsBanqueApplication` : point d'entrée et données de démarrage.
-- `entities/Compte.java`, `Client.java`, `TypeCompte.java` : données JPA.
-- `entities/CompteProjection1.java`, `CompteProjection2.java`, `ClientProjection.java` : projections.
-- `repositories/CompteRepository.java`, `ClientRepository.java` : repositories exposés par Spring Data REST.
-- `config/RestConfig.java` : exposition des IDs et corps des réponses CREATE/UPDATE.
-- `application.properties` : source de données, H2, port et préfixe API.
+<img width="808" height="469" alt="image" src="https://github.com/user-attachments/assets/ba9b36f0-0529-4652-8bb0-c303c83198c5" />
+<img width="852" height="449" alt="image" src="https://github.com/user-attachments/assets/6af55394-a8c3-4812-af58-04cc13706e0d" />
+<img width="835" height="465" alt="image" src="https://github.com/user-attachments/assets/cb5b4a1f-8044-4525-83fd-0b3f75cb5b6a" />
+<img width="831" height="464" alt="image" src="https://github.com/user-attachments/assets/3fc36440-42b7-4c7d-ab50-f3734b18832d" />
+<img width="799" height="582" alt="image" src="https://github.com/user-attachments/assets/e79ae029-589e-4c88-a90c-07c1b1e945bf" />
+
+
+
+
+
